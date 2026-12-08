@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小說推薦管理系統</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+    header h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    header p { font-size: 0.92rem; opacity: 0.9; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    .genre-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .genre-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .genre-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toolbar input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .tab.active { background: var(--text); color: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .genres { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      background: #eef2ff;
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .score-pill {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .title { font-size: 1.1rem; font-weight: 700; margin-top: 6px; }
+    .author { font-size: 0.88rem; color: var(--muted); }
+    .summary { font-size: 0.9rem; color: #334155; }
+    .score-detail { font-size: 0.78rem; color: var(--muted); background: #f8fafc; padding: 6px 8px; border-radius: 8px; }
+    .actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .action-row { display: flex; gap: 8px; }
+    .mini-btn {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .mini-btn.fav-active { background: #fff1f2; border-color: #fda4af; color: #e11d48; font-weight: 600; }
+    .mini-btn.read-active { background: #ecfdf5; border-color: #6ee7b7; color: #059669; font-weight: 600; }
+    .stars { display: flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #cbd5e1;
+      padding: 0 2px;
+    }
+    .star-btn.filled { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 小說推薦管理系統</h1>
+      <p>選擇喜歡的小說類型，系統依「內容式推薦＋加權計分」為你排序推薦清單</p>
+    </header>
+
+    <section class="panel">
+      <h2>1. 選擇喜歡的小說品類（可複選）</h2>
+      <div class="genre-group" id="genreGroup">
+        {% for cat in categories %}
+        <button type="button" class="genre-chip" data-genre="{{ cat }}">{{ cat }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="搜尋書名、作者或類型關鍵字..." />
+        <button type="button" class="btn btn-primary" onclick="fetchRecommendations()">幫我推薦</button>
+        <button type="button" class="btn btn-outline" onclick="resetFilters()">清除條件</button>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="all" onclick="switchTab('all', this)">推薦清單</button>
+      <button class="tab" data-tab="favorites" onclick="switchTab('favorites', this)">我的收藏 (<span id="favCount">0</span>)</button>
+      <button class="tab" data-tab="read" onclick="switchTab('read', this)">閱讀紀錄 (<span id="readCount">0</span>)</button>
+    </div>
+
+    <main class="grid" id="novelGrid"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "novel_recommender_user_v1";
+    let selectedGenres = new Set();
+    let currentTab = "all";
+    let latestNovels = [];
+
+    function loadUserData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { favorites: [], ratings: {}, readHistory: [] };
+    }
+
+    function saveUserData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      updateCounters();
+    }
+
+    function updateCounters() {
+      const data = loadUserData();
+      document.getElementById("favCount").textContent = data.favorites.length;
+      document.getElementById("readCount").textContent = data.readHistory.length;
+    }
+
+    document.querySelectorAll(".genre-chip").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        const g = btn.dataset.genre;
+        if (selectedGenres.has(g)) {
+          selectedGenres.delete(g);
+          btn.classList.remove("active");
+        } else {
+          selectedGenres.add(g);
+          btn.classList.add("active");
+        }
+        fetchRecommendations();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", function() {
+      fetchRecommendations();
+    });
+
+    function resetFilters() {
+      selectedGenres.clear();
+      document.querySelectorAll(".genre-chip").forEach(function(b) { b.classList.remove("active"); });
+      document.getElementById("searchInput").value = "";
+      fetchRecommendations();
+    }
+
+    function switchTab(tab, el) {
+      currentTab = tab;
+      document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
+      el.classList.add("active");
+      renderNovels();
+    }
+
+    function toggleFavorite(id) {
+      const data = loadUserData();
+      const idx = data.favorites.indexOf(id);
+      if (idx >= 0) data.favorites.splice(idx, 1);
+      else data.favorites.push(id);
+      saveUserData(data);
+      fetchRecommendations();
+    }
+
+    function toggleRead(id) {
+      const data = loadUserData();
+      const idx = data.readHistory.indexOf(id);
+      if (idx >= 0) data.readHistory.splice(idx, 1);
+      else data.readHistory.push(id);
+      saveUserData(data);
+      renderNovels();
+    }
+
+    function setRating(id, star) {
+      const data = loadUserData();
+      data.ratings[String(id)] = star;
+      saveUserData(data);
+      fetchRecommendations();
+    }
+
+    async function fetchRecommendations() {
+      const userData = loadUserData();
+      const keyword = document.getElementById("searchInput").value;
+      const res = await fetch("/api/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          selected_genres: Array.from(selectedGenres),
+          favorites: userData.favorites,
+          ratings: userData.ratings,
+          keyword: keyword
+        })
+      });
+      const json = await res.json();
+      latestNovels = json.novels || [];
+      renderNovels();
+    }
+
+    function renderNovels() {
+      const userData = loadUserData();
+      const grid = document.getElementById("novelGrid");
+
+      let list = latestNovels;
+      if (currentTab === "favorites") {
+        list = list.filter(function(n) { return userData.favorites.includes(n.id); });
+      } else if (currentTab === "read") {
+        list = list.filter(function(n) { return userData.readHistory.includes(n.id); });
+      }
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="panel">目前沒有符合條件的小說。</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(function(n) {
+        const isFav = userData.favorites.includes(n.id);
+        const isRead = userData.readHistory.includes(n.id);
+        const rating = userData.ratings[String(n.id)] || 0;
+        const s = n.score;
+
+        const starsHtml = [1, 2, 3, 4, 5].map(function(i) {
+          return '<button class="star-btn ' + (i <= rating ? 'filled' : '') + '" onclick="setRating(' + n.id + ', ' + i + ')" title="給 ' + i + ' 星">★</button>';
+        }).join("");
+
+        return (
+          '<article class="card">' +
+            '<div>' +
+              '<div class="badge-row">' +
+                '<div class="genres">' + n.genres.map(function(g) { return '<span class="tag">' + g + '</span>'; }).join("") + '</div>' +
+                '<span class="score-pill">推薦 ' + s.total + ' 分</span>' +
+              '</div>' +
+              '<div class="title">' + n.title + '</div>' +
+              '<div class="author">作者：' + n.author + '</div>' +
+            '</div>' +
+            '<p class="summary">' + n.summary + '</p>' +
+            '<div class="score-detail">' +
+              '計分明細：類型 ' + s.selected_score + ' ＋ 收藏 ' + s.fav_score + ' ＋ 高分 ' + s.rating_score + ' ＋ 人氣 ' + s.popularity_score +
+            '</div>' +
+            '<div class="actions">' +
+              '<div class="stars">我的評分：' + starsHtml + '</div>' +
+              '<div class="action-row">' +
+                '<button class="mini-btn ' + (isFav ? 'fav-active' : '') + '" onclick="toggleFavorite(' + n.id + ')">' +
+                  (isFav ? '♥ 已收藏' : '♡ 加入收藏') +
+                '</button>' +
+                '<button class="mini-btn ' + (isRead ? 'read-active' : '') + '" onclick="toggleRead(' + n.id + ')">' +
+                  (isRead ? '✔ 已讀' : '記錄已讀') +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    updateCounters();
+    fetchRecommendations();
+  </script>
+</body>
+</html>
