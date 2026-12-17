@@ -3,245 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小說推薦管理系統</title>
+  <title>智慧小說推薦與管理系統</title>
   <style>
-    :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #4f46e5;
-      --primary-light: #eef2ff;
-      --accent: #f59e0b;
-      --border: #e5e7eb;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+    header {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      padding: 24px 20px;
     }
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 16px 60px;
+      padding: 20px;
     }
-    header {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      color: #fff;
-      padding: 24px;
-      border-radius: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18);
-    }
-    header h1 { margin: 0 0 6px; font-size: 24px; }
-    header p { margin: 0; opacity: 0.92; font-size: 14px; }
-
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    .subtitle { margin: 0; opacity: 0.92; font-size: 14px; }
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
-    .panel-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 10px;
+    .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .panel-title {
+      font-weight: 700;
+      font-size: 15px;
     }
     .search-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .search-row input {
+    input[type="text"] {
       flex: 1;
       min-width: 220px;
       padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
       font-size: 15px;
     }
-    .btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
+    button {
       cursor: pointer;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #1f2937;
+      padding: 8px 14px;
+      border-radius: 8px;
       font-size: 14px;
-      font-weight: 600;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
     }
-    .btn:hover { background: #f3f4f6; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: #4338ca; }
-
+    button:hover { background: #f3f4f6; }
     .chip-group {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-    }
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      cursor: pointer;
-      font-size: 14px;
-      user-select: none;
-      transition: all 0.15s;
+      flex-wrap: wrap;
     }
     .chip.active {
-      background: var(--primary);
+      background: #2563eb;
       color: #fff;
-      border-color: var(--primary);
+      border-color: #2563eb;
+      font-weight: 600;
     }
-    .chip.pref-active {
+    .pref-chip.active {
       background: #059669;
       color: #fff;
       border-color: #059669;
+      font-weight: 600;
     }
-
     .stats-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
       margin-bottom: 14px;
       font-size: 14px;
-      color: var(--muted);
+      color: #4b5563;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 16px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 12px;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
     .card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
       border-color: #c7d2fe;
     }
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 10px;
     }
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
+    .novel-title {
       margin: 0;
-      color: #111827;
+      font-size: 18px;
+      line-height: 1.35;
     }
     .score-badge {
-      background: var(--primary-light);
-      color: var(--primary);
+      background: #eef2ff;
+      color: #3730a3;
       font-weight: 700;
-      font-size: 13px;
       padding: 4px 10px;
       border-radius: 999px;
+      font-size: 13px;
       white-space: nowrap;
     }
     .meta {
       font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
+      color: #6b7280;
     }
     .tags {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
     .tag {
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 6px;
       background: #f3f4f6;
       color: #374151;
-      font-weight: 600;
-    }
-    .tag.game { background: #fef3c7; color: #92400e; }
-    .summary {
-      font-size: 14px;
-      color: #4b5563;
-      margin: 0 0 12px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .score-detail {
+      padding: 3px 9px;
+      border-radius: 6px;
       font-size: 12px;
-      color: var(--muted);
+    }
+    .summary {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #374151;
+    }
+    .breakdown {
+      font-size: 12px;
+      color: #6b7280;
       background: #f9fafb;
-      padding: 6px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
-      margin-bottom: 12px;
+      line-height: 1.5;
     }
     .card-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-top: 10px;
+      padding-top: 6px;
       border-top: 1px solid #f3f4f6;
     }
-    .fav-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .fav-btn.saved {
-      background: #fee2e2;
+    .fav-btn.active {
+      background: #fef2f2;
       border-color: #fca5a5;
-      color: #b91c1c;
-      font-weight: 700;
+      color: #dc2626;
+      font-weight: 600;
     }
     .stars {
       display: flex;
-      gap: 3px;
+      gap: 2px;
     }
-    .star {
-      cursor: pointer;
+    .star-btn {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
       font-size: 18px;
       color: #d1d5db;
-      user-select: none;
     }
-    .star.on { color: var(--accent); }
-
-    /* 點開小說的彈跳視窗 */
+    .star-btn.active {
+      color: #f59e0b;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -252,323 +205,326 @@
       padding: 16px;
       z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
     .modal {
       background: #fff;
-      border-radius: 16px;
+      border-radius: 14px;
       max-width: 540px;
       width: 100%;
       padding: 22px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     }
-    .modal h2 { margin: 0 0 6px; font-size: 20px; }
+    .modal h2 { margin: 0 0 8px; font-size: 22px; }
+    .modal-click-info {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: #ecfdf5;
+      color: #065f46;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
     .modal-footer {
+      margin-top: 18px;
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
-      margin-top: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>小說推薦管理系統</h1>
-      <p>點擊任一本小說卡片即可檢視完整簡介並自動記錄「點選次數」，搭配偏好類型即時調整推薦排序</p>
-    </header>
+  <header>
+    <div class="container">
+      <h1>智慧小說推薦與管理系統</h1>
+      <p class="subtitle">目前收錄 {{ total_count }} 本小說・支援關鍵字搜尋、分類篩選、偏好類型、點開計數、收藏與評分即時推薦</p>
+    </div>
+  </header>
 
-    <!-- 搜尋列 -->
-    <div class="panel">
-      <div class="panel-title">關鍵字搜尋（書名 / 作者 / 類型）</div>
+  <main class="container">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">關鍵字搜尋（書名／作者／類型）</div>
+      </div>
       <div class="search-row">
-        <input type="text" id="keywordInput" placeholder="輸入書名、作者或類型，例如：全職、電競、東野圭吾..." />
-        <button class="btn" id="resetBtn">清除全部條件</button>
+        <input id="keywordInput" type="text" placeholder="輸入書名、作者或類型，例如：魔法、電競、懸疑..." />
+        <button id="clearBtn" type="button">清除全部條件</button>
       </div>
-    </div>
+    </section>
 
-    <!-- 當下想看的類型篩選 -->
-    <div class="panel">
-      <div class="panel-title">
-        <span>當下篩選分類（可複選，每重疊 1 項 +3 分）</span>
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">當下篩選分類（可複選，每重疊 1 項 +3 分）</div>
       </div>
-      <div class="chip-group" id="selectedGenresGroup">
-        {% for cat in categories %}
-        <div class="chip" data-genre="{{ cat }}">{{ cat }}</div>
+      <div id="genreChips" class="chip-group">
+        {% for g in genres %}
+        <button type="button" class="chip" data-genre="{{ g }}">{{ g }}</button>
         {% endfor %}
       </div>
-    </div>
+    </section>
 
-    <!-- 使用者長期偏好類型設定 -->
-    <div class="panel">
-      <div class="panel-title">
-        <span>我的偏好類型設定（每重疊 1 項 +2 分）</span>
-        <button class="btn" id="resetClicksBtn" style="padding: 4px 10px; font-size: 12px;">歸零點選次數</button>
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">我的偏好類型設定（每重疊 1 項 +2 分，每次點開 +2 分、最高 +12 分）</div>
+        <button id="resetClicksBtn" type="button">歸零點選次數</button>
       </div>
-      <div class="chip-group" id="preferredGenresGroup">
-        {% for cat in categories %}
-        <div class="chip" data-pref-genre="{{ cat }}">{{ cat }}</div>
+      <div id="prefGenreChips" class="chip-group">
+        {% for g in genres %}
+        <button type="button" class="chip pref-chip" data-pref-genre="{{ g }}">{{ g }}</button>
         {% endfor %}
       </div>
-    </div>
+    </section>
 
     <div class="stats-bar">
-      <span id="resultCount">載入中...</span>
-      <span id="totalClicksInfo">累計點選次數：0 次</span>
+      <div id="resultStats">載入中...</div>
+      <div id="totalClicksStats">累計點選次數：0 次</div>
     </div>
 
-    <div class="grid" id="novelGrid"></div>
-  </div>
+    <div id="novelGrid" class="grid"></div>
+  </main>
 
-  <!-- 點開小說的詳細介紹視窗 -->
-  <div class="modal-backdrop" id="novelModal">
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <h2 id="modalTitle">書名</h2>
-      <div class="meta" id="modalMeta">作者與點選次數</div>
-      <div class="tags" id="modalTags"></div>
-      <p id="modalSummary" style="color: #374151; font-size: 15px; line-height: 1.7;"></p>
-      <div class="score-detail" id="modalScoreDetail"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="modalMeta" class="meta"></div>
+      <div id="modalTags" class="tags" style="margin: 12px 0;"></div>
+      <p id="modalSummary" class="summary"></p>
+      <div id="modalClickInfo" class="modal-click-info"></div>
       <div class="modal-footer">
-        <button class="btn btn-primary" id="closeModalBtn">關閉視窗</button>
+        <button id="closeModalBtn" type="button">關閉</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "novel_recommender_state_v2";
+    const STORAGE_KEYS = {
+      favorites: "novel_rec_favorites_v1",
+      ratings: "novel_rec_ratings_v1",
+      preferredGenres: "novel_rec_preferred_genres_v1",
+      clicks: "novel_rec_clicks_v1",
+    };
 
-    const state = loadState();
-
-    function loadState() {
+    function loadJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            selected_genres: parsed.selected_genres || [],
-            preferred_genres: parsed.preferred_genres || [],
-            favorites: parsed.favorites || [],
-            ratings: parsed.ratings || {},
-            clicks: parsed.clicks || {},
-            keyword: parsed.keyword || ""
-          };
-        }
-      } catch (e) {}
-      return {
-        selected_genres: [],
-        preferred_genres: [],
-        favorites: [],
-        ratings: {},
-        clicks: {},
-        keyword: ""
-      };
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function syncFilterChipsUI() {
-      document.getElementById("keywordInput").value = state.keyword;
-
-      document.querySelectorAll("#selectedGenresGroup .chip").forEach(chip => {
-        const g = chip.dataset.genre;
-        chip.classList.toggle("active", state.selected_genres.includes(g));
-      });
-
-      document.querySelectorAll("#preferredGenresGroup .chip").forEach(chip => {
-        const g = chip.dataset.prefGenre;
-        chip.classList.toggle("pref-active", state.preferred_genres.includes(g));
-      });
-    }
-
-    async function fetchRecommendations(openNovelId = null) {
-      const res = await fetch("/api/recommend", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          selected_genres: state.selected_genres,
-          favorites: state.favorites,
-          ratings: state.ratings,
-          clicks: state.clicks,
-          keyword: state.keyword,
-          user_preferences: {
-            preferred_genres: state.preferred_genres,
-            genre_weight: 2,
-            click_weight: 0.5
-          }
-        })
-      });
-
-      const data = await res.json();
-      const novels = data.novels || [];
-      renderNovels(novels);
-
-      if (openNovelId !== null) {
-        const target = novels.find(n => n.id === openNovelId);
-        if (target) showModal(target);
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
       }
     }
 
-    function renderNovels(novels) {
-      const grid = document.getElementById("novelGrid");
-      grid.innerHTML = "";
+    function saveJson(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
 
-      const totalClicks = Object.values(state.clicks).reduce((acc, v) => acc + (Number(v) || 0), 0);
-      document.getElementById("resultCount").textContent = `共顯示 ${novels.length} 本小說（依推薦總分排序）`;
-      document.getElementById("totalClicksInfo").textContent = `累計點選次數：${totalClicks} 次`;
+    let state = {
+      keyword: "",
+      selectedGenres: [],
+      preferredGenres: loadJson(STORAGE_KEYS.preferredGenres, []),
+      favorites: loadJson(STORAGE_KEYS.favorites, []),
+      ratings: loadJson(STORAGE_KEYS.ratings, {}),
+      clicks: loadJson(STORAGE_KEYS.clicks, {}),
+    };
 
-      novels.forEach(novel => {
-        const card = document.createElement("div");
-        card.className = "card";
+    const keywordInput = document.getElementById("keywordInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const resetClicksBtn = document.getElementById("resetClicksBtn");
+    const genreChips = Array.from(document.querySelectorAll("[data-genre]"));
+    const prefGenreChips = Array.from(document.querySelectorAll("[data-pref-genre]"));
+    const novelGrid = document.getElementById("novelGrid");
+    const resultStats = document.getElementById("resultStats");
+    const totalClicksStats = document.getElementById("totalClicksStats");
+    const detailModal = document.getElementById("detailModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
 
+    function syncChipStates() {
+      genreChips.forEach((btn) => {
+        btn.classList.toggle("active", state.selectedGenres.includes(btn.dataset.genre));
+      });
+      prefGenreChips.forEach((btn) => {
+        btn.classList.toggle("active", state.preferredGenres.includes(btn.dataset.prefGenre));
+      });
+    }
+
+    function updateTotalClicksDisplay() {
+      const total = Object.values(state.clicks).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      totalClicksStats.textContent = `累計點選次數：${total} 次`;
+    }
+
+    async function fetchAndRender() {
+      syncChipStates();
+      updateTotalClicksDisplay();
+
+      const resp = await fetch("/api/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          keyword: state.keyword,
+          genres: state.selectedGenres,
+          preferred_genres: state.preferredGenres,
+          favorites: state.favorites,
+          ratings: state.ratings,
+          clicks: state.clicks,
+        }),
+      });
+      const data = await resp.json();
+      renderNovels(data.novels || [], data.total || 0);
+    }
+
+    function renderNovels(novels, total) {
+      resultStats.textContent = `共顯示 ${total} 本小說（依推薦總分排序，#編號為原始人氣榜順序）`;
+      novelGrid.innerHTML = "";
+
+      if (!novels.length) {
+        novelGrid.innerHTML = `<div class="panel">找不到符合條件的小說，請試試其他關鍵字或清除篩選。</div>`;
+        return;
+      }
+
+      novels.forEach((novel) => {
         const isFav = state.favorites.includes(novel.id);
-        const currentRating = Number(state.ratings[String(novel.id)] || 0);
-        const clickCount = Number(novel.clicks || 0);
-        const s = novel.score;
+        const rating = Number(state.ratings[String(novel.id)] || 0);
+        const clickCount = Number(state.clicks[String(novel.id)] || 0);
+        const bd = novel.score_breakdown || {};
 
-        const tagsHtml = novel.genres.map(g =>
-          `<span class="tag ${g === "遊戲" ? "game" : ""}">${g}</span>`
-        ).join("");
-
-        let starsHtml = "";
-        for (let i = 1; i <= 5; i++) {
-          starsHtml += `<span class="star ${i <= currentRating ? "on" : ""}" data-rate="${i}" title="給 ${i} 顆星">★</span>`;
-        }
-
+        const card = document.createElement("article");
+        card.className = "card";
         card.innerHTML = `
           <div>
             <div class="card-top">
-              <h3 class="card-title">#${novel.id} ${novel.title}</h3>
-              <span class="score-badge">推薦 ${s.total} 分</span>
+              <h3 class="novel-title">#${novel.id} ${novel.title}</h3>
+              <span class="score-badge">推薦 ${novel.score} 分</span>
             </div>
-            <div class="meta">作者：${novel.author} ｜ 已點開 <strong>${clickCount}</strong> 次</div>
-            <div class="tags">${tagsHtml}</div>
-            <p class="summary">${novel.summary}</p>
+            <div class="meta" style="margin-top: 6px;">
+              作者：${novel.author} ｜ 已點開 ${clickCount} 次
+            </div>
+            <div class="tags" style="margin-top: 10px;">
+              ${novel.genres.map((g) => `<span class="tag">${g}</span>`).join("")}
+            </div>
+            <p class="summary" style="margin-top: 10px;">${novel.summary}</p>
           </div>
+
           <div>
-            <div class="score-detail">
-              篩選+${s.selected_score} ｜ 收藏+${s.fav_score} ｜ 評分+${s.rating_score} ｜ 偏好+${s.pref_genre_score} ｜ 點擊+${s.click_score} ｜ 人氣+${s.popularity_score}
+            <div class="breakdown">
+              篩選+${bd.filter ?? 0} ｜ 收藏+${bd.favorite ?? 0} ｜ 評分+${bd.rating ?? 0} ｜
+              偏好+${bd.preferred_genre ?? 0} ｜ 點擊+${bd.click ?? 0} ｜ 人氣+${bd.popularity ?? 0}
             </div>
             <div class="card-actions">
-              <button class="fav-btn ${isFav ? "saved" : ""}" data-action="fav">
+              <button type="button" class="fav-btn ${isFav ? "active" : ""}">
                 ${isFav ? "♥ 已收藏" : "♡ 加入收藏"}
               </button>
-              <div class="stars" data-action="rate">${starsHtml}</div>
+              <div class="stars" aria-label="評分">
+                ${[1, 2, 3, 4, 5]
+                  .map(
+                    (star) =>
+                      `<button type="button" class="star-btn ${star <= rating ? "active" : ""}" data-star="${star}">★</button>`
+                  )
+                  .join("")}
+              </div>
             </div>
           </div>
         `;
 
-        // 點擊卡片本體 -> 記錄點選次數 +1 並開啟簡介視窗
-        card.addEventListener("click", (e) => {
-          if (e.target.closest("[data-action='fav']") || e.target.closest("[data-action='rate']")) {
-            return;
-          }
-          const key = String(novel.id);
-          state.clicks[key] = (Number(state.clicks[key]) || 0) + 1;
-          saveState();
-          fetchRecommendations(novel.id);
+        card.addEventListener("click", async () => {
+          const idKey = String(novel.id);
+          const nextClicks = (Number(state.clicks[idKey]) || 0) + 1;
+          state.clicks[idKey] = nextClicks;
+          saveJson(STORAGE_KEYS.clicks, state.clicks);
+
+          const nextClickScore = Math.min(nextClicks * 2, 12);
+          document.getElementById("modalTitle").textContent = `#${novel.id} ${novel.title}`;
+          document.getElementById("modalMeta").textContent = `作者：${novel.author} ｜ 原始人氣：${novel.popularity} 星`;
+          document.getElementById("modalTags").innerHTML = novel.genres
+            .map((g) => `<span class="tag">${g}</span>`)
+            .join("");
+          document.getElementById("modalSummary").textContent = novel.summary;
+          document.getElementById("modalClickInfo").textContent =
+            `本次已點開 ${nextClicks} 次（點擊加分 +${nextClickScore} 分，最高 +12 分）`;
+          detailModal.classList.add("open");
+
+          await fetchAndRender();
         });
 
-        // 收藏按鈕
-        card.querySelector("[data-action='fav']").addEventListener("click", (e) => {
+        const favBtn = card.querySelector(".fav-btn");
+        favBtn.addEventListener("click", async (e) => {
           e.stopPropagation();
-          const idx = state.favorites.indexOf(novel.id);
-          if (idx >= 0) state.favorites.splice(idx, 1);
-          else state.favorites.push(novel.id);
-          saveState();
-          fetchRecommendations();
+          if (state.favorites.includes(novel.id)) {
+            state.favorites = state.favorites.filter((id) => id !== novel.id);
+          } else {
+            state.favorites.push(novel.id);
+          }
+          saveJson(STORAGE_KEYS.favorites, state.favorites);
+          await fetchAndRender();
         });
 
-        // 星等評分
-        card.querySelectorAll(".star").forEach(starEl => {
-          starEl.addEventListener("click", (e) => {
+        card.querySelectorAll(".star-btn").forEach((starBtn) => {
+          starBtn.addEventListener("click", async (e) => {
             e.stopPropagation();
-            const val = Number(starEl.dataset.rate);
-            const key = String(novel.id);
-            if (state.ratings[key] === val) delete state.ratings[key];
-            else state.ratings[key] = val;
-            saveState();
-            fetchRecommendations();
+            const val = Number(starBtn.dataset.star);
+            const idKey = String(novel.id);
+            state.ratings[idKey] = Number(state.ratings[idKey]) === val ? 0 : val;
+            saveJson(STORAGE_KEYS.ratings, state.ratings);
+            await fetchAndRender();
           });
         });
 
-        grid.appendChild(card);
+        novelGrid.appendChild(card);
       });
     }
 
-    function showModal(novel) {
-      const s = novel.score;
-      document.getElementById("modalTitle").textContent = `#${novel.id} ${novel.title}`;
-      document.getElementById("modalMeta").textContent = `作者：${novel.author} ｜ 累計點開次數：${novel.clicks} 次`;
-      document.getElementById("modalTags").innerHTML = novel.genres
-        .map(g => `<span class="tag ${g === "遊戲" ? "game" : ""}">${g}</span>`)
-        .join("");
-      document.getElementById("modalSummary").textContent = novel.summary;
-      document.getElementById("modalScoreDetail").textContent =
-        `目前推薦總分 ${s.total} 分（篩選 +${s.selected_score}、收藏 +${s.fav_score}、評分 +${s.rating_score}、偏好類型 +${s.pref_genre_score}、點選加成 +${s.click_score}、基礎人氣 +${s.popularity_score}）`;
-      document.getElementById("novelModal").classList.add("open");
-    }
-
-    // 綁定事件
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("novelModal").classList.remove("open");
+    keywordInput.addEventListener("input", async (e) => {
+      state.keyword = e.target.value;
+      await fetchAndRender();
     });
-    document.getElementById("novelModal").addEventListener("click", (e) => {
-      if (e.target.id === "novelModal") {
-        document.getElementById("novelModal").classList.remove("open");
+
+    genreChips.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const g = btn.dataset.genre;
+        if (state.selectedGenres.includes(g)) {
+          state.selectedGenres = state.selectedGenres.filter((item) => item !== g);
+        } else {
+          state.selectedGenres.push(g);
+        }
+        await fetchAndRender();
+      });
+    });
+
+    prefGenreChips.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const g = btn.dataset.prefGenre;
+        if (state.preferredGenres.includes(g)) {
+          state.preferredGenres = state.preferredGenres.filter((item) => item !== g);
+        } else {
+          state.preferredGenres.push(g);
+        }
+        saveJson(STORAGE_KEYS.preferredGenres, state.preferredGenres);
+        await fetchAndRender();
+      });
+    });
+
+    resetClicksBtn.addEventListener("click", async () => {
+      state.clicks = {};
+      saveJson(STORAGE_KEYS.clicks, state.clicks);
+      await fetchAndRender();
+    });
+
+    clearBtn.addEventListener("click", async () => {
+      state.keyword = "";
+      state.selectedGenres = [];
+      keywordInput.value = "";
+      await fetchAndRender();
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      detailModal.classList.remove("open");
+    });
+
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) {
+        detailModal.classList.remove("open");
       }
     });
 
-    document.querySelectorAll("#selectedGenresGroup .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const g = chip.dataset.genre;
-        const idx = state.selected_genres.indexOf(g);
-        if (idx >= 0) state.selected_genres.splice(idx, 1);
-        else state.selected_genres.push(g);
-        saveState();
-        syncFilterChipsUI();
-        fetchRecommendations();
-      });
-    });
-
-    document.querySelectorAll("#preferredGenresGroup .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const g = chip.dataset.prefGenre;
-        const idx = state.preferred_genres.indexOf(g);
-        if (idx >= 0) state.preferred_genres.splice(idx, 1);
-        else state.preferred_genres.push(g);
-        saveState();
-        syncFilterChipsUI();
-        fetchRecommendations();
-      });
-    });
-
-    document.getElementById("keywordInput").addEventListener("input", (e) => {
-      state.keyword = e.target.value;
-      saveState();
-      fetchRecommendations();
-    });
-
-    document.getElementById("resetClicksBtn").addEventListener("click", () => {
-      state.clicks = {};
-      saveState();
-      fetchRecommendations();
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      state.selected_genres = [];
-      state.preferred_genres = [];
-      state.favorites = [];
-      state.ratings = {};
-      state.clicks = {};
-      state.keyword = "";
-      saveState();
-      syncFilterChipsUI();
-      fetchRecommendations();
-    });
-
-    syncFilterChipsUI();
-    fetchRecommendations();
+    fetchAndRender();
   </script>
 </body>
 </html>
