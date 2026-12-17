@@ -6,89 +6,130 @@
   <title>小說推薦管理系統</title>
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --bg: #f8fafc;
+      --bg: #f5f7fb;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --gold: #f59e0b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --accent: #f59e0b;
+      --border: #e5e7eb;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      margin: 0;
+      font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 16px;
+      line-height: 1.5;
     }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
     header {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
       color: #fff;
       padding: 24px;
       border-radius: 16px;
       margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18);
     }
-    header h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    header p { font-size: 0.92rem; opacity: 0.9; }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; opacity: 0.92; font-size: 14px; }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
     }
-    .panel h2 { font-size: 1.05rem; margin-bottom: 12px; }
-    .genre-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .genre-chip {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: #fff;
+      color: var(--text);
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 14px;
+      font-weight: 600;
       transition: all 0.15s;
     }
-    .genre-chip.active {
+    .btn:hover { background: #f3f4f6; }
+    .btn-primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
-    .toolbar input {
-      flex: 1;
-      min-width: 200px;
-      padding: 10px 14px;
+    .btn-primary:hover { background: #4338ca; }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-    }
-    .btn {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
       cursor: pointer;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 14px;
+      user-select: none;
+      transition: all 0.15s;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab {
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: #e2e8f0;
-      border: none;
-      cursor: pointer;
-      font-size: 0.9rem;
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
-    .tab.active { background: var(--text); color: #fff; }
+    .chip.pref-active {
+      background: #059669;
+      color: #fff;
+      border-color: #059669;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 16px;
     }
     .card {
@@ -99,243 +140,434 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
     }
-    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .genres { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tag {
-      background: #eef2ff;
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+      border-color: #c7d2fe;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      color: #111827;
+    }
+    .score-badge {
+      background: var(--primary-light);
       color: var(--primary);
-      padding: 2px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #374151;
       font-weight: 600;
     }
-    .score-pill {
-      background: #fef3c7;
-      color: #b45309;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .tag.game { background: #fef3c7; color: #92400e; }
+    .summary {
+      font-size: 14px;
+      color: #4b5563;
+      margin: 0 0 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .title { font-size: 1.1rem; font-weight: 700; margin-top: 6px; }
-    .author { font-size: 0.88rem; color: var(--muted); }
-    .summary { font-size: 0.9rem; color: #334155; }
-    .score-detail { font-size: 0.78rem; color: var(--muted); background: #f8fafc; padding: 6px 8px; border-radius: 8px; }
-    .actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
-    .action-row { display: flex; gap: 8px; }
-    .mini-btn {
-      flex: 1;
+    .score-detail {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f9fafb;
       padding: 6px 10px;
       border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+    }
+    .fav-btn {
       border: 1px solid var(--border);
       background: #fff;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
       cursor: pointer;
-      font-size: 0.85rem;
     }
-    .mini-btn.fav-active { background: #fff1f2; border-color: #fda4af; color: #e11d48; font-weight: 600; }
-    .mini-btn.read-active { background: #ecfdf5; border-color: #6ee7b7; color: #059669; font-weight: 600; }
-    .stars { display: flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--muted); }
-    .star-btn {
-      background: none;
-      border: none;
-      font-size: 1.2rem;
+    .fav-btn.saved {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    .stars {
+      display: flex;
+      gap: 3px;
+    }
+    .star {
       cursor: pointer;
-      color: #cbd5e1;
-      padding: 0 2px;
+      font-size: 18px;
+      color: #d1d5db;
+      user-select: none;
     }
-    .star-btn.filled { color: var(--gold); }
+    .star.on { color: var(--accent); }
+
+    /* 點開小說的彈跳視窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 20px; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>📚 小說推薦管理系統</h1>
-      <p>選擇喜歡的小說類型，系統依「內容式推薦＋加權計分」為你排序推薦清單</p>
+      <h1>小說推薦管理系統</h1>
+      <p>點擊任一本小說卡片即可檢視完整簡介並自動記錄「點選次數」，搭配偏好類型即時調整推薦排序</p>
     </header>
 
-    <section class="panel">
-      <h2>1. 選擇喜歡的小說品類（可複選）</h2>
-      <div class="genre-group" id="genreGroup">
-        {% for cat in categories %}
-        <button type="button" class="genre-chip" data-genre="{{ cat }}">{{ cat }}</button>
-        {% endfor %}
+    <!-- 搜尋列 -->
+    <div class="panel">
+      <div class="panel-title">關鍵字搜尋（書名 / 作者 / 類型）</div>
+      <div class="search-row">
+        <input type="text" id="keywordInput" placeholder="輸入書名、作者或類型，例如：全職、電競、東野圭吾..." />
+        <button class="btn" id="resetBtn">清除全部條件</button>
       </div>
-
-      <div class="toolbar">
-        <input type="text" id="searchInput" placeholder="搜尋書名、作者或類型關鍵字..." />
-        <button type="button" class="btn btn-primary" onclick="fetchRecommendations()">幫我推薦</button>
-        <button type="button" class="btn btn-outline" onclick="resetFilters()">清除條件</button>
-      </div>
-    </section>
-
-    <div class="tabs">
-      <button class="tab active" data-tab="all" onclick="switchTab('all', this)">推薦清單</button>
-      <button class="tab" data-tab="favorites" onclick="switchTab('favorites', this)">我的收藏 (<span id="favCount">0</span>)</button>
-      <button class="tab" data-tab="read" onclick="switchTab('read', this)">閱讀紀錄 (<span id="readCount">0</span>)</button>
     </div>
 
-    <main class="grid" id="novelGrid"></main>
+    <!-- 當下想看的類型篩選 -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>當下篩選分類（可複選，每重疊 1 項 +3 分）</span>
+      </div>
+      <div class="chip-group" id="selectedGenresGroup">
+        {% for cat in categories %}
+        <div class="chip" data-genre="{{ cat }}">{{ cat }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 使用者長期偏好類型設定 -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>我的偏好類型設定（每重疊 1 項 +2 分）</span>
+        <button class="btn" id="resetClicksBtn" style="padding: 4px 10px; font-size: 12px;">歸零點選次數</button>
+      </div>
+      <div class="chip-group" id="preferredGenresGroup">
+        {% for cat in categories %}
+        <div class="chip" data-pref-genre="{{ cat }}">{{ cat }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span id="resultCount">載入中...</span>
+      <span id="totalClicksInfo">累計點選次數：0 次</span>
+    </div>
+
+    <div class="grid" id="novelGrid"></div>
+  </div>
+
+  <!-- 點開小說的詳細介紹視窗 -->
+  <div class="modal-backdrop" id="novelModal">
+    <div class="modal">
+      <h2 id="modalTitle">書名</h2>
+      <div class="meta" id="modalMeta">作者與點選次數</div>
+      <div class="tags" id="modalTags"></div>
+      <p id="modalSummary" style="color: #374151; font-size: 15px; line-height: 1.7;"></p>
+      <div class="score-detail" id="modalScoreDetail"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="closeModalBtn">關閉視窗</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "novel_recommender_user_v1";
-    let selectedGenres = new Set();
-    let currentTab = "all";
-    let latestNovels = [];
+    const STORAGE_KEY = "novel_recommender_state_v2";
 
-    function loadUserData() {
+    const state = loadState();
+
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { favorites: [], ratings: {}, readHistory: [] };
-    }
-
-    function saveUserData(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      updateCounters();
-    }
-
-    function updateCounters() {
-      const data = loadUserData();
-      document.getElementById("favCount").textContent = data.favorites.length;
-      document.getElementById("readCount").textContent = data.readHistory.length;
-    }
-
-    document.querySelectorAll(".genre-chip").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        const g = btn.dataset.genre;
-        if (selectedGenres.has(g)) {
-          selectedGenres.delete(g);
-          btn.classList.remove("active");
-        } else {
-          selectedGenres.add(g);
-          btn.classList.add("active");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            selected_genres: parsed.selected_genres || [],
+            preferred_genres: parsed.preferred_genres || [],
+            favorites: parsed.favorites || [],
+            ratings: parsed.ratings || {},
+            clicks: parsed.clicks || {},
+            keyword: parsed.keyword || ""
+          };
         }
-        fetchRecommendations();
+      } catch (e) {}
+      return {
+        selected_genres: [],
+        preferred_genres: [],
+        favorites: [],
+        ratings: {},
+        clicks: {},
+        keyword: ""
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function syncFilterChipsUI() {
+      document.getElementById("keywordInput").value = state.keyword;
+
+      document.querySelectorAll("#selectedGenresGroup .chip").forEach(chip => {
+        const g = chip.dataset.genre;
+        chip.classList.toggle("active", state.selected_genres.includes(g));
       });
-    });
 
-    document.getElementById("searchInput").addEventListener("input", function() {
-      fetchRecommendations();
-    });
-
-    function resetFilters() {
-      selectedGenres.clear();
-      document.querySelectorAll(".genre-chip").forEach(function(b) { b.classList.remove("active"); });
-      document.getElementById("searchInput").value = "";
-      fetchRecommendations();
+      document.querySelectorAll("#preferredGenresGroup .chip").forEach(chip => {
+        const g = chip.dataset.prefGenre;
+        chip.classList.toggle("pref-active", state.preferred_genres.includes(g));
+      });
     }
 
-    function switchTab(tab, el) {
-      currentTab = tab;
-      document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
-      el.classList.add("active");
-      renderNovels();
-    }
-
-    function toggleFavorite(id) {
-      const data = loadUserData();
-      const idx = data.favorites.indexOf(id);
-      if (idx >= 0) data.favorites.splice(idx, 1);
-      else data.favorites.push(id);
-      saveUserData(data);
-      fetchRecommendations();
-    }
-
-    function toggleRead(id) {
-      const data = loadUserData();
-      const idx = data.readHistory.indexOf(id);
-      if (idx >= 0) data.readHistory.splice(idx, 1);
-      else data.readHistory.push(id);
-      saveUserData(data);
-      renderNovels();
-    }
-
-    function setRating(id, star) {
-      const data = loadUserData();
-      data.ratings[String(id)] = star;
-      saveUserData(data);
-      fetchRecommendations();
-    }
-
-    async function fetchRecommendations() {
-      const userData = loadUserData();
-      const keyword = document.getElementById("searchInput").value;
+    async function fetchRecommendations(openNovelId = null) {
       const res = await fetch("/api/recommend", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          selected_genres: Array.from(selectedGenres),
-          favorites: userData.favorites,
-          ratings: userData.ratings,
-          keyword: keyword
+          selected_genres: state.selected_genres,
+          favorites: state.favorites,
+          ratings: state.ratings,
+          clicks: state.clicks,
+          keyword: state.keyword,
+          user_preferences: {
+            preferred_genres: state.preferred_genres,
+            genre_weight: 2,
+            click_weight: 0.5
+          }
         })
       });
-      const json = await res.json();
-      latestNovels = json.novels || [];
-      renderNovels();
+
+      const data = await res.json();
+      const novels = data.novels || [];
+      renderNovels(novels);
+
+      if (openNovelId !== null) {
+        const target = novels.find(n => n.id === openNovelId);
+        if (target) showModal(target);
+      }
     }
 
-    function renderNovels() {
-      const userData = loadUserData();
+    function renderNovels(novels) {
       const grid = document.getElementById("novelGrid");
+      grid.innerHTML = "";
 
-      let list = latestNovels;
-      if (currentTab === "favorites") {
-        list = list.filter(function(n) { return userData.favorites.includes(n.id); });
-      } else if (currentTab === "read") {
-        list = list.filter(function(n) { return userData.readHistory.includes(n.id); });
-      }
+      const totalClicks = Object.values(state.clicks).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      document.getElementById("resultCount").textContent = `共顯示 ${novels.length} 本小說（依推薦總分排序）`;
+      document.getElementById("totalClicksInfo").textContent = `累計點選次數：${totalClicks} 次`;
 
-      if (!list.length) {
-        grid.innerHTML = '<div class="panel">目前沒有符合條件的小說。</div>';
-        return;
-      }
+      novels.forEach(novel => {
+        const card = document.createElement("div");
+        card.className = "card";
 
-      grid.innerHTML = list.map(function(n) {
-        const isFav = userData.favorites.includes(n.id);
-        const isRead = userData.readHistory.includes(n.id);
-        const rating = userData.ratings[String(n.id)] || 0;
-        const s = n.score;
+        const isFav = state.favorites.includes(novel.id);
+        const currentRating = Number(state.ratings[String(novel.id)] || 0);
+        const clickCount = Number(novel.clicks || 0);
+        const s = novel.score;
 
-        const starsHtml = [1, 2, 3, 4, 5].map(function(i) {
-          return '<button class="star-btn ' + (i <= rating ? 'filled' : '') + '" onclick="setRating(' + n.id + ', ' + i + ')" title="給 ' + i + ' 星">★</button>';
-        }).join("");
+        const tagsHtml = novel.genres.map(g =>
+          `<span class="tag ${g === "遊戲" ? "game" : ""}">${g}</span>`
+        ).join("");
 
-        return (
-          '<article class="card">' +
-            '<div>' +
-              '<div class="badge-row">' +
-                '<div class="genres">' + n.genres.map(function(g) { return '<span class="tag">' + g + '</span>'; }).join("") + '</div>' +
-                '<span class="score-pill">推薦 ' + s.total + ' 分</span>' +
-              '</div>' +
-              '<div class="title">' + n.title + '</div>' +
-              '<div class="author">作者：' + n.author + '</div>' +
-            '</div>' +
-            '<p class="summary">' + n.summary + '</p>' +
-            '<div class="score-detail">' +
-              '計分明細：類型 ' + s.selected_score + ' ＋ 收藏 ' + s.fav_score + ' ＋ 高分 ' + s.rating_score + ' ＋ 人氣 ' + s.popularity_score +
-            '</div>' +
-            '<div class="actions">' +
-              '<div class="stars">我的評分：' + starsHtml + '</div>' +
-              '<div class="action-row">' +
-                '<button class="mini-btn ' + (isFav ? 'fav-active' : '') + '" onclick="toggleFavorite(' + n.id + ')">' +
-                  (isFav ? '♥ 已收藏' : '♡ 加入收藏') +
-                '</button>' +
-                '<button class="mini-btn ' + (isRead ? 'read-active' : '') + '" onclick="toggleRead(' + n.id + ')">' +
-                  (isRead ? '✔ 已讀' : '記錄已讀') +
-                '</button>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join("");
+        let starsHtml = "";
+        for (let i = 1; i <= 5; i++) {
+          starsHtml += `<span class="star ${i <= currentRating ? "on" : ""}" data-rate="${i}" title="給 ${i} 顆星">★</span>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <h3 class="card-title">#${novel.id} ${novel.title}</h3>
+              <span class="score-badge">推薦 ${s.total} 分</span>
+            </div>
+            <div class="meta">作者：${novel.author} ｜ 已點開 <strong>${clickCount}</strong> 次</div>
+            <div class="tags">${tagsHtml}</div>
+            <p class="summary">${novel.summary}</p>
+          </div>
+          <div>
+            <div class="score-detail">
+              篩選+${s.selected_score} ｜ 收藏+${s.fav_score} ｜ 評分+${s.rating_score} ｜ 偏好+${s.pref_genre_score} ｜ 點擊+${s.click_score} ｜ 人氣+${s.popularity_score}
+            </div>
+            <div class="card-actions">
+              <button class="fav-btn ${isFav ? "saved" : ""}" data-action="fav">
+                ${isFav ? "♥ 已收藏" : "♡ 加入收藏"}
+              </button>
+              <div class="stars" data-action="rate">${starsHtml}</div>
+            </div>
+          </div>
+        `;
+
+        // 點擊卡片本體 -> 記錄點選次數 +1 並開啟簡介視窗
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("[data-action='fav']") || e.target.closest("[data-action='rate']")) {
+            return;
+          }
+          const key = String(novel.id);
+          state.clicks[key] = (Number(state.clicks[key]) || 0) + 1;
+          saveState();
+          fetchRecommendations(novel.id);
+        });
+
+        // 收藏按鈕
+        card.querySelector("[data-action='fav']").addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = state.favorites.indexOf(novel.id);
+          if (idx >= 0) state.favorites.splice(idx, 1);
+          else state.favorites.push(novel.id);
+          saveState();
+          fetchRecommendations();
+        });
+
+        // 星等評分
+        card.querySelectorAll(".star").forEach(starEl => {
+          starEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const val = Number(starEl.dataset.rate);
+            const key = String(novel.id);
+            if (state.ratings[key] === val) delete state.ratings[key];
+            else state.ratings[key] = val;
+            saveState();
+            fetchRecommendations();
+          });
+        });
+
+        grid.appendChild(card);
+      });
     }
 
-    updateCounters();
+    function showModal(novel) {
+      const s = novel.score;
+      document.getElementById("modalTitle").textContent = `#${novel.id} ${novel.title}`;
+      document.getElementById("modalMeta").textContent = `作者：${novel.author} ｜ 累計點開次數：${novel.clicks} 次`;
+      document.getElementById("modalTags").innerHTML = novel.genres
+        .map(g => `<span class="tag ${g === "遊戲" ? "game" : ""}">${g}</span>`)
+        .join("");
+      document.getElementById("modalSummary").textContent = novel.summary;
+      document.getElementById("modalScoreDetail").textContent =
+        `目前推薦總分 ${s.total} 分（篩選 +${s.selected_score}、收藏 +${s.fav_score}、評分 +${s.rating_score}、偏好類型 +${s.pref_genre_score}、點選加成 +${s.click_score}、基礎人氣 +${s.popularity_score}）`;
+      document.getElementById("novelModal").classList.add("open");
+    }
+
+    // 綁定事件
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("novelModal").classList.remove("open");
+    });
+    document.getElementById("novelModal").addEventListener("click", (e) => {
+      if (e.target.id === "novelModal") {
+        document.getElementById("novelModal").classList.remove("open");
+      }
+    });
+
+    document.querySelectorAll("#selectedGenresGroup .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const g = chip.dataset.genre;
+        const idx = state.selected_genres.indexOf(g);
+        if (idx >= 0) state.selected_genres.splice(idx, 1);
+        else state.selected_genres.push(g);
+        saveState();
+        syncFilterChipsUI();
+        fetchRecommendations();
+      });
+    });
+
+    document.querySelectorAll("#preferredGenresGroup .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const g = chip.dataset.prefGenre;
+        const idx = state.preferred_genres.indexOf(g);
+        if (idx >= 0) state.preferred_genres.splice(idx, 1);
+        else state.preferred_genres.push(g);
+        saveState();
+        syncFilterChipsUI();
+        fetchRecommendations();
+      });
+    });
+
+    document.getElementById("keywordInput").addEventListener("input", (e) => {
+      state.keyword = e.target.value;
+      saveState();
+      fetchRecommendations();
+    });
+
+    document.getElementById("resetClicksBtn").addEventListener("click", () => {
+      state.clicks = {};
+      saveState();
+      fetchRecommendations();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.selected_genres = [];
+      state.preferred_genres = [];
+      state.favorites = [];
+      state.ratings = {};
+      state.clicks = {};
+      state.keyword = "";
+      saveState();
+      syncFilterChipsUI();
+      fetchRecommendations();
+    });
+
+    syncFilterChipsUI();
     fetchRecommendations();
   </script>
 </body>
